@@ -52,13 +52,15 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 			<div class="menu-foot"><span>PORTFOLIO / 2026</span><span>01 - 04 / EXPLORE</span></div>
 		</dialog>
 		<section id="home" class="hero">
-			<aside class="hero-contact" aria-label="Contact and location">
-				<p class="eyebrow">CONTACT / BASED IN</p>
-				<p>{profile.location}<br /><span>{profile.locationNote}</span></p>
-				<a href={`mailto:${profile.email}`}>{profile.email}</a>
-				<a href="https://www.linkedin.com/in/rithvik-gurajala/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-			</aside>
-			<VoiceProfileAgent client:load />
+			<div class="hero-sidebar">
+				<aside class="hero-contact" aria-label="Contact and location">
+					<p class="eyebrow">CONTACT / BASED IN</p>
+					<p>{profile.location}<br /><span>{profile.locationNote}</span></p>
+					<a href={`mailto:${profile.email}`}>{profile.email}</a>
+					<a href="https://www.linkedin.com/in/rithvik-gurajala/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+				</aside>
+				<VoiceProfileAgent client:load />
+			</div>
 			<p class="hero-summary">I build AI, data, and software products end to end, including voice agents, retrieval systems, computer vision tools, and data pipelines. I take ideas from user needs through implementation, evaluation, and delivery.</p>
 			<div class="hero-identity">
 				<div class="hero-name-lockup"><h1>Rithvik Gurajala</h1><p class="hero-disciplines">AI <span>|</span> Data <span>|</span> Software</p></div>
