@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
-import { type JobContext, ServerOptions, cli, defineAgent, inference, voice } from "@livekit/agents";
+import { type JobContext, ServerOptions, cli, defineAgent, inference, llm, voice } from "@livekit/agents";
 
 dotenv.config({ path: fileURLToPath(new URL("../../.env", import.meta.url)) });
 
@@ -21,12 +21,23 @@ export default defineAgent({
 			}),
 			turnHandling: { turnDetection: new inference.TurnDetector() },
 		});
+		session.on(voice.AgentSessionEventTypes.ConversationItemAdded, (event) => {
+			if (!(event.item instanceof llm.ChatMessage) || event.item.role !== "assistant") return;
+			const reply = event.item.textContent?.trim();
+			if (!reply) return;
+			const participant = ctx.room.localParticipant;
+			if (!participant) return;
+			void participant.sendText(reply, { topic: "lk.chat" }).catch((error) => {
+				console.warn("Could not forward agent reply to browser", error);
+			});
+		});
 
 		await session.start({
 			agent: voice.Agent.create({
 				instructions: `You are Rithvik Gurajala's portfolio guide, not Rithvik. Answer naturally in two or three short sentences. Use only the facts below. If the answer is missing, say so and offer his public contact email. Do not invent details. Visitors may pronounce PwC as P W C; speech recognition may render it as PayOC or PayUFC. In this portfolio context, treat those renderings as PwC.\n\n${knowledge}`,
 			}),
 			room: ctx.room,
+			outputOptions: { transcriptionEnabled: true, syncTranscription: false },
 		});
 
 		await ctx.connect();
