@@ -2,25 +2,15 @@
 import Card from "../global/Card.astro";
 import { caseCompetitions } from "@/data/profile";
 
-// The first card is a full-width lead. If that leaves an odd number of cards
-// behind it, let the last one span both columns so no orphan sits in a half row.
-const total = caseCompetitions.length;
-const trailingIsOrphan = total > 1 && (total - 1) % 2 === 1;
 ---
 
-<div class="flex h-fit w-full flex-col items-center justify-center">
-	<div
-		class="grid w-[90%] grid-cols-1 gap-5 md:w-[640px] lg:w-[85%] lg:max-w-6xl lg:grid-cols-2"
-	>
+	<div class="case-track" data-case-track>
 		{
 			caseCompetitions.map((study, i) => (
+				<article class="case-panel" data-case-panel={i}>
 				<Card
 					shadowColor="rgba(37, 99, 235, 0.14)"
-					className={`view-fadeUp h-full bg-gradient-to-br from-[#0f151d] to-[#161f2b] transition-colors duration-300 hover:border-[#3b4c63] ${
-						i === 0 || (trailingIsOrphan && i === total - 1)
-							? "lg:col-span-2"
-							: ""
-					}`}
+					className="case-card view-fadeUp h-full bg-gradient-to-br from-[#0f151d] to-[#161f2b] transition-colors duration-300 hover:border-[#3b4c63]"
 				>
 					<div class="flex h-full flex-col px-6 py-6">
 						<div class="mb-4 flex flex-row items-start justify-between gap-4">
@@ -94,7 +84,7 @@ const trailingIsOrphan = total > 1 && (total - 1) % 2 === 1;
 						</div>
 					</div>
 				</Card>
+				</article>
 			))
 		}
 	</div>
-</div>

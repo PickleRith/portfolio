@@ -6,7 +6,7 @@
 export const profile = {
 	name: "Rithvik Gurajala",
 	title: "Technology Consultant",
-	location: "Atlanta, GA",
+	location: "New York, NY",
 	locationNote: "Open to relocation",
 	email: "rithvikgurajala@gmail.com",
 	/** Shown on the intro card. Each entry renders as its own paragraph. */

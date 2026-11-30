@@ -1,14 +1,15 @@
 @import "tailwindcss";
+@import "./portfolio.css";
 
 @theme {
-	/* Muted slate + steel blue palette */
-	--color-primary: #e2e8f0;
-	--color-secondary: #131a24;
-	--color-surface: #0f151d;
-	--color-accent: #60a5fa;
-	--color-accent-2: #7dd3fc;
-	--color-muted-foreground: #94a3b8;
-	--color-hairline: #24303f;
+	/* Dark studio palette */
+	--color-primary: #f4f4f1;
+	--color-secondary: #171717;
+	--color-surface: #111111;
+	--color-accent: #d7c8a5;
+	--color-accent-2: #e6dcc4;
+	--color-muted-foreground: #a4a49e;
+	--color-hairline: #2b2b29;
 
 	--animate-fadeIn: fadeIn 0.5s ease-in-out;
 	--animate-fadeUp: fadeUp 0.5s ease-in-out;

@@ -27,7 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 			name="keywords"
 			content="Rithvik Gurajala, technology consultant, forward deployed engineer, data analyst, AI engineer, RAG, Python, SQL, Atlanta"
 		/>
-		<meta name="theme-color" content="#0b0f14" />
+		<meta name="theme-color" content="#080808" />
 		<link rel="canonical" href={canonical} />
 
 		<meta property="og:type" content="website" />
@@ -60,46 +60,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	}
 
 	body {
+		position: relative;
+		isolation: isolate;
 		font-family:
 			"Inter Variable",
 			system-ui,
 			-apple-system,
 			sans-serif;
 		color: var(--color-primary);
-		background:
-			radial-gradient(circle, #1e293b 1px, transparent 1px), #0b0f14;
-		background-size: 22px 22px;
-		background-attachment: fixed;
+		background: #080808;
 	}
 
-	/*
-	 * Skyline backdrop, layered over the dotted grid at low opacity so both
-	 * remain visible. A fixed pseudo-element rather than `background-attachment:
-	 * fixed`, which stutters badly on mobile Safari.
-	 * Photo: Tom Ritson via Unsplash.
-	 */
-	body::before {
-		content: "";
-		position: fixed;
-		inset: 0;
-		z-index: -1;
-		/*
-		 * Graded veil rather than a flat opacity: the photo's sunset band sits
-		 * at the top of the viewport, where it would drop muted body text below
-		 * a 4.5:1 contrast ratio. Darker up top, lighter over the city so the
-		 * image still reads.
-		 */
-		background:
-			linear-gradient(
-				180deg,
-				rgba(11, 15, 20, 0.7) 0%,
-				rgba(11, 15, 20, 0.58) 28%,
-				rgba(11, 15, 20, 0.52) 60%,
-				rgba(11, 15, 20, 0.58) 100%
-			),
-			url("/images/nyc-skyline.webp") center center / cover no-repeat;
-		pointer-events: none;
-	}
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			z-index: -1;
+			background: #08080a;
+			pointer-events: none;
+		}
 
 	code,
 	.font-mono {

@@ -3,15 +3,16 @@ interface Props {
 	title: string;
 	description: string;
 	thumbnail?: string;
+	showNav?: boolean;
 }
 
-const { title, description, thumbnail } = Astro.props;
+const { title, description, thumbnail, showNav = true } = Astro.props;
 
 import Layout from "./Layout.astro";
 import NavBar from "@/components/global/NavBar.astro";
 ---
 
 <Layout title={title} description={description} thumbnail={thumbnail}>
-	<NavBar />
+	{showNav && <NavBar />}
 	<slot />
 </Layout>

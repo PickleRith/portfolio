@@ -23,6 +23,9 @@ npm run dev
 The dev server runs at http://localhost:4321. The visitor analytics endpoint
 needs the environment variables described below.
 
+The voice guide runs as a separate LiveKit agent. See [agent/README.md](agent/README.md)
+for local setup and deployment.
+
 | Command           | Action                                   |
 | ----------------- | ---------------------------------------- |
 | `npm run dev`     | Start the local dev server               |
