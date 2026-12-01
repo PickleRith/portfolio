@@ -111,6 +111,13 @@ const [gradFrom, gradTo] = gradient;
 		>
 			{description}
 		</p>
+		<div class="mt-4 flex flex-wrap justify-center gap-4">
+			{project.resources?.map((resource) => (
+				<a href={resource.href} target="_blank" rel="noopener noreferrer" class="text-accent text-sm underline underline-offset-4">
+					{resource.label} <span aria-hidden="true">↗</span>
+				</a>
+			))}
+		</div>
 		<div
 			class="mt-5 flex w-full flex-row flex-wrap justify-center gap-2"
 			class:list={leftProject ? "lg:justify-start" : "lg:justify-end"}

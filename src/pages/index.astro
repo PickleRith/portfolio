@@ -87,7 +87,10 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 										<div class="cylinder-meta"><span>{project.kind}</span><span>{project.tags.slice(0, 2).join(" · ")}</span></div>
 										<h3>{project.title}</h3>
 										<p>{project.description}</p>
-										{project.href && <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.label ?? "View project"} <span aria-hidden="true">↗</span></a>}
+										<div class="project-resources" aria-label={`${project.title} links`}>
+											{project.href && <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.label ?? "View project"} <span aria-hidden="true">↗</span></a>}
+											{project.resources?.map((resource) => <a class="project-link" href={resource.href} target="_blank" rel="noopener noreferrer">{resource.label} <span aria-hidden="true">↗</span></a>)}
+										</div>
 									</div>
 								</article>
 							))}
@@ -141,7 +144,7 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 			<div class="portal-dialog-top"><span class="portal-kicker" data-portal-kicker>PROJECT / 01</span><button type="button" class="portal-close" aria-label="Close project details" data-portal-close>Close <span aria-hidden="true">×</span></button></div>
 			<div class="portal-dialog-content">
 				<figure class="portal-visual"><img src="" alt="" data-portal-image /></figure>
-				<div class="portal-copy"><p class="eyebrow" data-portal-kind></p><h2 id="portal-title" data-portal-title></h2><p class="portal-description" data-portal-description></p><div class="portal-tags" data-portal-tags></div><a class="portal-external" href="#" target="_blank" rel="noopener noreferrer" data-portal-link>Open project <span aria-hidden="true">↗</span></a></div>
+				<div class="portal-copy"><p class="eyebrow" data-portal-kind></p><h2 id="portal-title" data-portal-title></h2><p class="portal-description" data-portal-description></p><div class="portal-tags" data-portal-tags></div><div class="portal-resources" aria-label="Project links" data-portal-links></div></div>
 			</div>
 			<div class="portal-dialog-foot"><span>PROJECT PORTAL</span><span>SCROLL TO EXPLORE / CLICK TO RETURN</span></div>
 		</div>
@@ -355,7 +358,7 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 		const description = dialog.querySelector("[data-portal-description]");
 		const image = dialog.querySelector("[data-portal-image]");
 		const tags = dialog.querySelector("[data-portal-tags]");
-		const link = dialog.querySelector("[data-portal-link]");
+		const links = dialog.querySelector("[data-portal-links]");
 		const closeButton = dialog.querySelector("[data-portal-close]");
 		const closePortal = () => {
 			if (!dialog.open || dialog.dataset.closing) return;
@@ -383,10 +386,11 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 					tag.textContent = text;
 					return tag;
 				}));
-				const href = card.dataset.projectUrl;
-				link.href = href || "#work";
-				link.hidden = !href;
-				link.firstChild.textContent = card.dataset.projectLabel || "Open project";
+				links.replaceChildren(...Array.from(card.querySelectorAll(".project-resources a"), (source) => {
+					const link = source.cloneNode(true);
+					link.className = "portal-external";
+					return link;
+				}));
 				dialog.showModal();
 				closeButton.focus();
 			});

@@ -135,6 +135,8 @@ export type Project = {
 	tags: string[];
 	href?: string;
 	label?: string;
+	/** Additional public code, documentation, and data sources. */
+	resources?: { label: string; href: string }[];
 	/** Two hex colors used to generate the card's visual panel. */
 	gradient: [string, string];
 	/** Screenshot or rendered project output shown on the card panel. */
@@ -152,6 +154,10 @@ export const projects: Project[] = [
 		and make the final grading decision. The demo uses synthetic data.`,
 		tags: ["Voice AI", "Education", "Teacher Review", "Accessibility"],
 		href: "https://kira-verbal-web.onrender.com/",
+		resources: [
+			{ label: "GitHub", href: "https://github.com/PickleRith/kira-verbal" },
+			{ label: "Evaluation", href: "https://github.com/PickleRith/kira-verbal/blob/HEAD/docs/evaluation.md" },
+		],
 		label: "Visit Site",
 		gradient: ["#a78bfa", "#18213c"],
 		image: "/images/projects/kira-verbal.png",
@@ -172,6 +178,10 @@ export const projects: Project[] = [
 			"Redis",
 		],
 		href: "https://homeguard-rapid-dispatch.vercel.app/",
+		resources: [
+			{ label: "GitHub", href: "https://github.com/PickleRith/homeguard-rapid-dispatch" },
+			{ label: "Evaluation methodology", href: "https://github.com/PickleRith/homeguard-rapid-dispatch/blob/HEAD/docs/evaluation-methodology.md" },
+		],
 		label: "Visit Site",
 		gradient: ["#1e3a5f", "#0f1b2d"],
 		image: "/images/projects/rapid-dispatch.png",
@@ -185,6 +195,11 @@ export const projects: Project[] = [
 		Sending 20% of images for human review caught 58% of model errors.`,
 		tags: ["PyTorch", "Computer Vision", "ResNet18", "U Net"],
 		href: "https://batteryvision.streamlit.app/",
+		resources: [
+			{ label: "GitHub", href: "https://github.com/PickleRith/BatteryVision" },
+			{ label: "CoatingVision dataset", href: "https://doi.org/10.6084/m9.figshare.29260121.v1" },
+			{ label: "Research paper", href: "https://doi.org/10.1038/s41597-025-06419-1" },
+		],
 		label: "Visit Site",
 		gradient: ["#283b5c", "#101827"],
 		image: "/images/projects/batteryvision.png",
@@ -214,6 +229,9 @@ export const projects: Project[] = [
 		track in the corpus. Built and tested on a four album discography.`,
 		tags: ["Python", "scikit-learn", "LDA", "NLTK", "Cosine Similarity"],
 		href: "https://github.com/PickleRith/travis-scott-song-analyzer",
+		resources: [
+			{ label: "Analysis notebook", href: "https://github.com/PickleRith/travis-scott-song-analyzer/blob/HEAD/travis-scott-song-analyzer.ipynb" },
+		],
 		label: "View Repository",
 		gradient: ["#3a2352", "#160f1f"],
 		image: "/images/projects/song-recommendation.png",
@@ -227,6 +245,10 @@ export const projects: Project[] = [
 		Gold layers, and puts the results behind a nine page Streamlit app.`,
 		tags: ["Python", "Polars", "DuckDB", "dbt", "Streamlit"],
 		href: "https://github.com/PickleRith/soccer-analytics-pipeline",
+		resources: [
+			{ label: "StatsBomb Open Data", href: "https://github.com/statsbomb/open-data" },
+			{ label: "football-data.org", href: "https://www.football-data.org/" },
+		],
 		label: "View Repository",
 		gradient: ["#1f3d34", "#0e1a17"],
 		image: "/images/projects/soccer-analytics.png",
@@ -240,7 +262,8 @@ export const projects: Project[] = [
 		customers were actually performing. DashMart turned out to hold roughly 70% of the market, and
 		every extra minute of CLAT raised the odds of a late order by about 12.5%.`,
 		tags: ["Python", "Pandas", "Statistical Analysis"],
-		// TODO: add a public link (GitHub repo or write-up) if you want this clickable.
+		href: "https://mailsuite.com/file/shared-link/1213bf3c4cc621842dd1f9966b6bf1131973949e5ad059ccb4544817225ad34e?u=12527919",
+		label: "View Report",
 		gradient: ["#4a2c1a", "#1c110a"],
 		image: "/images/projects/doordash-analysis.png",
 		imageAlt: "DoorDash Cincinnati case study charts on delivery lateness",
