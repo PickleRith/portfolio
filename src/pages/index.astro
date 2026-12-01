@@ -39,13 +39,12 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 			</div>
 			<div class="menu-layout">
 				<nav class="menu-links" aria-label="Portfolio navigation">
-					<a href="#work" data-menu-link data-preview-image={projects[0].image} data-preview-caption={`${projects[0].title} / ${projects[0].kind}`}><span class="menu-index">01</span><span>Selected work</span><span class="menu-star" aria-hidden="true"></span></a>
-					<a href="#experience" data-menu-link data-preview-image={projects[1].image} data-preview-caption={`${projects[1].title} / ${projects[1].kind}`}><span class="menu-index">02</span><span>Experience</span><span class="menu-star" aria-hidden="true"></span></a>
-					<a href="#about" data-menu-link data-preview-image={projects[2].image} data-preview-caption={`${projects[2].title} / ${projects[2].kind}`}><span class="menu-index">03</span><span>About</span><span class="menu-star" aria-hidden="true"></span></a>
-					<a href="#contact" data-menu-link data-preview-image={projects[3].image} data-preview-caption="Get in touch / Rithvik Gurajala"><span class="menu-index">04</span><span>Contact</span><span class="menu-star" aria-hidden="true"></span></a>
+					<a href="#work" data-menu-link><span class="menu-index">01</span><span>Projects</span><span class="menu-star" aria-hidden="true"></span></a>
+					<a href="#experience" data-menu-link><span class="menu-index">02</span><span>Experience</span><span class="menu-star" aria-hidden="true"></span></a>
+					<a href="#about" data-menu-link><span class="menu-index">03</span><span>About</span><span class="menu-star" aria-hidden="true"></span></a>
+					<a href="#contact" data-menu-link><span class="menu-index">04</span><span>Contact</span><span class="menu-star" aria-hidden="true"></span></a>
 				</nav>
 				<aside class="menu-aside">
-					<div class="menu-preview"><img src={projects[0].image} alt="" data-menu-preview /><span class="menu-preview-caption" data-menu-preview-caption>{projects[0].title} / {projects[0].kind}</span></div>
 					<div class="menu-notes"><p class="eyebrow">CURRENTLY EXPLORING</p><p>Voice interfaces, practical AI, and the details that make software feel clear.</p><div><span>LOCATION</span><span>{profile.location}</span></div><div><span>EMAIL</span><a href={`mailto:${profile.email}`}>{profile.email}</a></div></div>
 				</aside>
 			</div>
@@ -304,8 +303,6 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 		const closeButton = menu?.querySelector("[data-menu-close]");
 		if (!menu || !openButton || menu.dataset.ready) return;
 		menu.dataset.ready = "true";
-		const preview = menu.querySelector("[data-menu-preview]");
-		const caption = menu.querySelector("[data-menu-preview-caption]");
 		const closeMenu = (afterClose) => {
 			if (!menu.open || menu.dataset.closing) return;
 			menu.dataset.closing = "true";
@@ -332,12 +329,6 @@ import { profile, experience, education, projects, caseCompetitions } from "@/da
 			if (event.target === menu) closeMenu();
 		});
 		menu.querySelectorAll("[data-menu-link]").forEach((link) => {
-			const previewLink = () => {
-				if (preview && link.dataset.previewImage) preview.src = link.dataset.previewImage;
-				if (caption && link.dataset.previewCaption) caption.textContent = link.dataset.previewCaption;
-			};
-			link.addEventListener("pointerenter", previewLink);
-			link.addEventListener("focus", previewLink);
 			link.addEventListener("click", (event) => {
 				event.preventDefault();
 				const destination = link.getAttribute("href");
